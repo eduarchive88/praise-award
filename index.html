@@ -6,7 +6,7 @@
 <title>칭찬상장 메이커</title>
 <meta name="description" content="명단을 붙여넣고 한 줄 칭찬만 쓰면 우리 반 학생 모두의 칭찬 상장을 바로 인쇄하는 무료 웹앱. 상 이름과 문구 추천, 디자인 4종, 한 장에 1·2·4장 모아찍기. 이름은 브라우저 밖으로 나가지 않아요.">
 <meta property="og:title" content="칭찬상장 메이커">
-<meta property="og:description" content="명단 붙여넣고 한 줄 칭찬만 쓰면 우리 반 모두의 상장을 바로 인쇄해요. 재미있는 상 46가지, 디자인 4종, A4 한 장에 1·2·4개.">
+<meta property="og:description" content="명단 붙여넣고 한 줄 칭찬만 쓰면 우리 반 모두의 상장을 바로 인쇄해요. 재미있는 상 72가지, 디자인 4종, A4 한 장에 1·2·4개.">
 <meta property="og:image" content="https://eduarchive88.github.io/praise-award/og.png">
 <meta property="og:url" content="https://eduarchive88.github.io/praise-award/">
 <meta property="og:type" content="website">
@@ -76,7 +76,7 @@ textarea{resize:vertical}
 @media(max-width:600px){.grid2{grid-template-columns:minmax(0,1fr)}}
 label.f{display:block;font-size:14px;color:var(--sub)}
 label.f>span{display:block;margin-bottom:4px;font-weight:500;color:var(--ink)}
-.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.seg{display:inline-flex;flex-wrap:wrap;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
 .seg button{border:0;background:transparent;padding:10px 16px;min-height:44px}
 .seg button[aria-pressed=true]{background:var(--ink);color:#fff}
 .sub{font-weight:700;margin:16px 0 8px}
@@ -145,6 +145,17 @@ footer{max-width:1320px;margin:0 auto;padding:10px 20px 40px;color:var(--sub);fo
 .cert .sig b{font-size:4.8cqmin;letter-spacing:.2em;margin-left:1.5cqmin}
 .cert .stp{position:absolute;right:-9cqmin;top:50%;width:13cqmin;height:13cqmin;transform:translateY(-50%) rotate(-6deg);mix-blend-mode:multiply;opacity:.92}
 .cert .stp img,.cert .stp svg{width:100%;height:100%;object-fit:contain}
+.cert .meta{align-self:stretch;margin-top:6cqmin;padding-left:3cqmin;display:grid;gap:1.6cqmin;font-size:4.2cqmin;text-align:left;line-height:1.35}
+.cert .meta>div{display:flex;gap:3.5cqmin;align-items:baseline}
+.cert .meta .k{flex:none;width:10cqmin;text-align:justify;text-align-last:justify;color:#333}
+.cert .meta .v{flex:1}
+.cert .meta .aw2{font-size:5.4cqmin;font-weight:700;color:var(--acd)}
+.cert .meta b.v{font-size:5.2cqmin;letter-spacing:.12em}
+.cert.land .meta{margin-top:3cqmin;gap:1cqmin}
+.d-pastel .meta .aw2{font-family:"Jua",sans-serif;font-weight:400}
+.d-medal .meta .aw2{font-family:"Do Hyeon",sans-serif;font-weight:400;font-size:6cqmin}
+.d-minimal .meta .aw2{font-weight:900;font-size:6.4cqmin;color:#111}
+.d-classic .meta .aw2{font-weight:800}
 .cert.land .fr{inset:8cqmin 16cqmin}
 .cert.land .ttl{margin-top:1cqmin;font-size:11cqmin}
 .cert.land .who{margin-top:3.5cqmin}
@@ -267,6 +278,8 @@ footer{max-width:1320px;margin:0 auto;padding:10px 20px 40px;color:var(--sub);fo
    <div class="designs" id="designs"></div>
    <p class="sub">색</p>
    <div class="sw" id="swatches"></div>
+   <p class="sub">상 이름 위치</p>
+   <div class="seg" id="layout"><button data-v="formal">왼쪽 부문 줄 (정식 상장)</button><button data-v="center">가운데 크게</button></div>
    <p class="sub">방향</p>
    <div class="seg" id="orient"><button data-v="port">세로</button><button data-v="land">가로</button></div>
    <p class="sub">상장에 들어갈 내용</p>
@@ -326,7 +339,7 @@ footer{max-width:1320px;margin:0 auto;padding:10px 20px 40px;color:var(--sub);fo
  <div class="galhd"><h3 id="galT" tabindex="-1" autofocus>재미있는 상 고르기</h3><p>마음에 드는 상을 누르면 상 이름과 칭찬 문구가 함께 들어가요. 넣은 뒤에 얼마든지 고칠 수 있어요.</p>
  <input type="text" id="galQ" placeholder="찾기 (예: 급식, 웃음, 리더)" aria-label="상 찾기" style="margin-bottom:10px"><div class="chips" id="galC"></div></div>
  <div class="galbd" id="galB"></div>
- <div class="galft"><span class="note" style="margin:0">파란 글씨는 이미 다른 학생이 받은 상이에요.</span><button class="btn" id="galX">닫기</button></div>
+ <div class="galft"><span class="note" style="margin:0">파란 글씨는 이미 다른 학생이 받은 상이에요. 놀리는 느낌이 드는 상은 일부러 뺐어요.</span><button class="btn" id="galX">닫기</button></div>
 </div></dialog>
 <div id="sheets"></div>
 
@@ -403,7 +416,33 @@ const FUN = [
  ['리더·성장','꿈 탐험가상','자신의 꿈을 찾아 다양한 활동에 도전하며 미래를 차근차근 그려 나갔습니다.'],
  ['리더·성장','첫 펭귄상','모두가 망설일 때 가장 먼저 뛰어들어 친구들에게 용기를 주었습니다.'],
  ['리더·성장','든든한 버팀목상','힘든 순간마다 친구들 곁을 지키며 반의 든든한 버팀목이 되었습니다.'],
- ['리더·성장','믿음 저금통상','한 번 한 약속을 꼭 지키며 친구들의 믿음을 차곡차곡 쌓아 왔습니다.']
+ ['리더·성장','믿음 저금통상','한 번 한 약속을 꼭 지키며 친구들의 믿음을 차곡차곡 쌓아 왔습니다.'],
+ ['리더·성장','선생님 꿈나무상','친구들 앞에서 차근차근 설명해 주는 모습이 꼭 작은 선생님 같았습니다.'],
+ ['리더·성장','우리반 MVP상','수업과 활동 어디에서나 빛나는 활약으로 우리 반을 이끌었습니다.'],
+ ['리더·성장','든든한 멘토상','공부를 어려워하는 친구 곁에서 차근차근 도와주는 든든한 멘토가 되었습니다.'],
+ ['리더·성장','노력은 배신하지 않는다상','결과와 상관없이 언제나 온 힘을 다하는 모습으로 감동을 주었습니다.'],
+ ['리더·성장','한 걸음 더상','해야 할 몫보다 한 걸음 더 나아가 정성을 쏟았습니다.'],
+ ['리더·성장','미래의 대통령상','친구들의 목소리를 모아 더 나은 교실을 만들자고 앞장섰습니다.'],
+ ['리더·성장','미래의 CEO상','기발한 아이디어를 실제 계획으로 옮겨 내는 추진력을 보여 주었습니다.'],
+ ['공부·탐구','명탐정상','자료를 꼼꼼히 찾고 단서를 이어 붙이는 조사 실력이 돋보였습니다.'],
+ ['공부·탐구','어휘 부자상','상황에 꼭 맞는 낱말을 골라 쓰는 풍부한 어휘력을 보여 주었습니다.'],
+ ['공부·탐구','역사 이야기꾼상','역사 속 이야기를 생생하게 들려주며 친구들의 관심을 이끌었습니다.'],
+ ['공부·탐구','숫자 닌자상','복잡한 계산도 재빠르고 정확하게 해결하는 숫자 감각을 보여 주었습니다.'],
+ ['공부·탐구','최고의 질문상','모르는 것을 솔직하게 묻는 용기로 모두의 배움을 넓혔습니다.'],
+ ['공부·탐구','나만의 목소리상','남을 따라 하지 않는 자기만의 생각과 표현을 꾸준히 보여 주었습니다.'],
+ ['공부·탐구','마감 지킴이상','수행평가와 과제 마감을 한 번도 놓치지 않는 철저함을 보여 주었습니다.'],
+ ['공부·탐구','자습 지킴이상','자율 학습 시간에도 묵묵히 자리를 지키며 교실 분위기를 잡아 주었습니다.'],
+ ['생활·습관','만능 해결 테이프상','교실에 생긴 크고 작은 문제를 기발한 방법으로 척척 고쳐 냈습니다.'],
+ ['생활·습관','1인 1역 지킴이상','맡은 1인 1역을 한 학기 내내 빠짐없이 해냈습니다.'],
+ ['생활·습관','창문 지킴이상','환기와 창문 관리를 맡아 교실 공기를 늘 상쾌하게 지켜 주었습니다.'],
+ ['관계·마음','협상의 달인상','언제나 정중하게 의견을 내고 모두가 만족할 방법을 찾아내는 협상의 달인이었습니다.'],
+ ['관계·마음','친절왕상','누구에게나 차별 없이 친절을 베푸는 따뜻한 마음을 보여 주었습니다.'],
+ ['관계·마음','우리반 기억 저장소상','친구들의 생일과 소소한 일까지 기억하며 마음을 챙겨 주었습니다.'],
+ ['웃음·분위기','웃음소리 대상','시원한 웃음소리 하나로 교실을 금세 밝게 만들어 주었습니다.'],
+ ['웃음·분위기','열정 스파크상','어떤 활동이든 반짝이는 열정으로 친구들의 마음에 불을 붙여 주었습니다.'],
+ ['재능·끼','패셔니스타상','단정하고 센스 있는 옷차림으로 늘 밝은 인상을 주었습니다.'],
+ ['재능·끼','우리반 지휘자상','음악 시간과 행사에서 친구들의 목소리를 하나로 모아 주었습니다.'],
+ ['재능·끼','축제 주인공상','축제 무대에서 넘치는 끼로 모두의 박수를 받았습니다.']
 ];
 
 </script>
@@ -418,7 +457,7 @@ const DESIGNS=[['classic','클래식'],['pastel','파스텔'],['medal','메달']
 const LAYOUTS=[[1,'한 장에 1개'],[2,'한 장에 2개'],[4,'한 장에 4개']];
 const KEY='praiseAward.v1';
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-const DEF={design:'classic',color:'#b08d2e',orient:'port',per:1,school:'',cls:'',role:'담임교사',teacher:'',date:today(),title:'상 장',head:'위 학생은',tail:'이에 칭찬하며 이 상장을 드립니다.',numfmt:'제 2026-{n}호',stamp:'auto',stampImg:'',auto:true,tone:'mix'};
+const DEF={design:'classic',color:'#b08d2e',orient:'port',per:1,school:'',cls:'',role:'담임교사',teacher:'',date:today(),title:'상 장',head:'위 학생은',tail:'이에 칭찬하며 이 상장을 드립니다.',numfmt:'제 2026-{n}호',stamp:'auto',stampImg:'',auto:true,tone:'mix',layout:'formal'};
 let S={set:{...DEF},list:[]};
 let cur=0,uid=1;
 
@@ -462,8 +501,10 @@ function certHTML(s,idx,o={}){const st=S.set,d=o.design||st.design;const ed=f=>o
  ${num?`<div class="cno">${esc(num)}</div>`:''}
  ${d==='medal'?MEDAL(esc(st.color)):''}
  <div class="ttl">${esc(st.title||'상 장')}</div>
- <div class="aw"${ed('award')}>${esc(s.award||(o.edit?'':'상 이름'))}</div>
- <div class="who"><span>${esc([st.cls,s.no?s.no+'번':''].filter(Boolean).join(' '))}</span><b${ed('name')}>${esc(s.name)}</b></div>
+ ${st.layout==='formal'?`<div class="meta"><div><span class="k">부문</span><span class="v aw2"${ed('award')}>${esc(s.award||(o.edit?'':'상 이름'))}</span></div>
+ ${(st.cls||s.no)?`<div><span class="k">소속</span><span class="v">${esc([st.cls,s.no?s.no+'번':''].filter(Boolean).join(' '))}</span></div>`:''}
+ <div><span class="k">성명</span><b class="v"${ed('name')}>${esc(s.name)}</b></div></div>`:`<div class="aw"${ed('award')}>${esc(s.award||(o.edit?'':'상 이름'))}</div>
+ <div class="who"><span>${esc([st.cls,s.no?s.no+'번':''].filter(Boolean).join(' '))}</span><b${ed('name')}>${esc(s.name)}</b></div>`}
  <p class="bd">${o.edit?[st.head.trim()&&esc(st.head.trim()),`<span${ed('text')}>${esc((s.text||'').trim())}</span>`,st.tail.trim()&&esc(st.tail.trim())].filter(Boolean).join(' '):esc(body)}</p>
  <div class="dt">${esc(fmtDate(st.date))}</div>
  <div class="frm">${st.school?`<div class="sch">${esc(st.school)}</div>`:''}<div class="sig">${esc([st.cls,st.role].filter(Boolean).join(' '))}<b>${esc(st.teacher)}</b>${stamp}</div></div>
@@ -494,6 +535,7 @@ function thumbs(){const s=curStu();$('designs').innerHTML=DESIGNS.map(([k,n])=>`
 function renderSet(){const st=S.set;['school','cls','role','teacher','date','title','head','tail','numfmt','stamp'].forEach(k=>{if($(k).value!==st[k])$(k).value=st[k]});$('auto').checked=st.auto;$('stampUp').hidden=st.stamp!=='img';
  $('swatches').innerHTML=COLORS.map(([n,c])=>`<button data-c="${c}" style="background:${c}" aria-label="${n}" aria-pressed="${st.color===c}"></button>`).join('')+`<input type="color" id="cpick" value="${st.color}" aria-label="직접 고르기">`;
  $('orient').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===st.orient));
+ $('layout').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===st.layout));
  $('tone').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===st.tone));
  $('layouts').innerHTML=LAYOUTS.map(([v,n])=>{const land=(st.orient==='port')===(v===2);const g=v===1?'1fr/1fr':v===2?(st.orient==='port'?'1fr/1fr 1fr':'1fr 1fr/1fr'):'1fr 1fr/1fr 1fr';return `<button class="lay" data-p="${v}" aria-pressed="${st.per===v}"><i style="grid-template:${g};${land?'width:40px;height:30px':''}">${'<b></b>'.repeat(v)}</i>${n}</button>`}).join('');counts()}
 function all(){renderSet();renderList();preview();save()}
@@ -527,6 +569,7 @@ $('designs').onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;S.set
 $('swatches').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;S.set.color=b.dataset.c;renderSet();preview();save()});
 $('swatches').addEventListener('input',e=>{if(e.target.id!=='cpick')return;S.set.color=e.target.value;preview();save()});
 $('swatches').addEventListener('change',e=>{if(e.target.id==='cpick')renderSet()});
+$('layout').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.set.layout=b.dataset.v;renderSet();preview();save()};
 $('orient').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.set.orient=b.dataset.v;renderSet();preview();save()};
 $('tone').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.set.tone=b.dataset.v;renderSet();save()};
 let galFor=0,galCat='전체';
