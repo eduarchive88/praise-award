@@ -2,7 +2,7 @@
 
 명단을 붙여넣고 한 줄 칭찬만 쓰면 우리 반 학생 모두의 칭찬 상장을 바로 인쇄하는 웹앱이에요.
 
-바로 쓰기: https://eduarchive88.github.io/praise-award/
+바로 쓰기: https://praise-award.vercel.app/
 
 ## 이런 걸 할 수 있어요
 - 나이스 담임 명렬표 엑셀을 그대로 올리기 (A열 학년, B열 반, C열 번호, D열 성명, E열 비고, F열 상 이름·G열 한 줄 칭찬은 선택)
