@@ -513,7 +513,7 @@ function rowsToStudents(rows){rows=rows.map(r=>(r||[]).map(c=>String(c??'').trim
   const ix={g:f(/^학년$/),b:f(/^반$/),n:f(/^번호$/),name:f(/^(성명|이름)$/),a:f(/^(상|상이름.*|상명|부문)$/),t:f(/(칭찬|문구|내용)/)};
   rows.slice(hi+1).forEach(r=>{const g=k=>ix[k]>=0?(r[ix[k]]||''):'';mk(g('g'),g('b'),g('n'),g('name'),g('a'),g('t'))})}
  else rows.forEach(r=>{const c=r.filter((x,i)=>x!==''||i<4);
-  if(isNum(c[0])&&isNum(c[1])&&isNum(c[2])&&c[3]&&!isNum(c[3]))mk(c[0],c[1],c[2],c[3],c[5],c[6]);
+  if(isNum(r[0])&&isNum(r[1])&&isNum(r[2])&&r[3]&&!isNum(r[3]))mk(r[0],r[1],r[2],r[3],r[5],r[6]);
   else if(isNum(c[0])&&c[1])mk('','',c[0],c[1],c.length>=4?c[2]:'',c.length>=4?c.slice(3).join(', '):c[2]);
   else if(c[0])mk('','','',c[0],c.length>=3?c[1]:'',c.length>=3?c.slice(2).join(', '):c[1])});
  out.forEach((s,i)=>{if(!s.no)s.no=String(i+1)});return out}
