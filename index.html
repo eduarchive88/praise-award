@@ -300,7 +300,7 @@ footer{max-width:1320px;margin:0 auto;padding:10px 20px 40px;color:var(--sub);fo
    <p class="sub">색</p>
    <div class="sw" id="swatches"></div>
    <p class="sub">상 이름 위치</p>
-   <div class="seg" id="layout"><button data-v="formal">왼쪽 부문 줄 (정식 상장)</button><button data-v="center">가운데 크게</button></div>
+   <div class="seg" id="layout"><button data-v="formal">왼쪽 줄 (정식 상장)</button><button data-v="center">가운데 크게</button></div>
    <p class="sub">방향</p>
    <div class="seg" id="orient"><button data-v="port">세로</button><button data-v="land">가로</button></div>
    <p class="sub">상장에 들어갈 내용</p>
@@ -541,7 +541,7 @@ function certHTML(s,idx,o={}){const st=S.set,d=o.design||st.design;const grp=s.g
  ${num?`<div class="cno">${esc(num)}</div>`:''}
  ${d==='medal'?MEDAL(esc(st.color)):''}
  <div class="ttl">${esc(st.title||'상 장')}</div>
- ${st.layout==='formal'?`<div class="meta"><div><span class="k">부문</span><span class="v aw2"${ed('award')}>${esc(s.award||(o.edit?'':'상 이름'))}</span></div>
+ ${st.layout==='formal'?`<div class="meta"><div><span class="v aw2"${ed('award')}>${esc(s.award||(o.edit?'':'상 이름'))}</span></div>
  <div class="ps">${(grp||s.no)?`<span>${esc([grp,s.no?s.no+'번':''].filter(Boolean).join(' '))}</span>`:''}<span><span class="k">성명</span><b${ed('name')}>${esc(s.name)}</b></span></div></div>`:`<div class="aw"${ed('award')}>${esc(s.award||(o.edit?'':'상 이름'))}</div>
  <div class="who"><span>${esc([grp,s.no?s.no+'번':''].filter(Boolean).join(' '))}</span><b${ed('name')}>${esc(s.name)}</b></div>`}
  <p class="bd">${o.edit?[st.head.trim()&&esc(st.head.trim()),`<span${ed('text')}>${esc((s.text||'').trim())}</span>`,st.tail.trim()&&esc(st.tail.trim())].filter(Boolean).join(' '):esc(body)}</p>
