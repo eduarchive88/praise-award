@@ -6,7 +6,7 @@
 <title>칭찬상장 메이커</title>
 <meta name="description" content="명단을 붙여넣고 한 줄 칭찬만 쓰면 우리 반 학생 모두의 칭찬 상장을 바로 인쇄하는 무료 웹앱. 상 이름과 문구 추천, 디자인 4종, 한 장에 1·2·4장 모아찍기. 이름은 브라우저 밖으로 나가지 않아요.">
 <meta property="og:title" content="칭찬상장 메이커">
-<meta property="og:description" content="명단 붙여넣고 한 줄 칭찬만 쓰면 우리 반 모두의 상장을 바로 인쇄해요. 재미있는 상 72가지, 디자인 4종, A4 한 장에 1·2·4개.">
+<meta property="og:description" content="나이스 명렬표 엑셀을 올리고 한 줄 칭찬만 쓰면 우리 반 모두의 상장을 바로 인쇄해요. 재미있는 상 72가지, 디자인 4종, A4 한 장에 1·2·4개.">
 <meta property="og:image" content="https://eduarchive88.github.io/praise-award/og.png">
 <meta property="og:url" content="https://eduarchive88.github.io/praise-award/">
 <meta property="og:type" content="website">
@@ -63,6 +63,16 @@ textarea{resize:vertical}
 .len{font-size:12.5px;color:var(--sub);text-align:right;margin-top:2px}
 .len.warn{color:var(--pri)}
 .empty{text-align:center;padding:28px 10px;color:var(--sub);border:2px dashed var(--line);border-radius:12px}
+.ctab{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border:1.5px solid var(--line);border-radius:10px;overflow:hidden;font-size:14px;text-align:center}
+.ctab div{padding:8px 4px;border-left:1px solid var(--line);background:#fff}
+.ctab div:first-child{border-left:0}
+.ctab b{display:block;font-size:12.5px;color:var(--pri);margin-bottom:2px}
+.ctab .opt{background:#faf8f3;color:var(--sub)}
+@media(max-width:600px){.ctab{grid-template-columns:repeat(4,minmax(0,1fr))}.ctab div:nth-child(5){border-left:0}.ctab div:nth-child(-n+4){border-bottom:1px solid var(--line)}}
+details summary{cursor:pointer;font-weight:500;min-height:44px;display:flex;align-items:center}
+details summary::before{content:'';width:0;height:0;border:6px solid transparent;border-left:8px solid currentColor;margin-right:8px;transition:transform .15s}
+details[open] summary::before{transform:rotate(90deg) translateX(3px)}
+@media(prefers-reduced-motion:reduce){details summary::before{transition:none}}
 .designs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 @media(max-width:600px){.designs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .dz{border:2px solid var(--line);border-radius:12px;padding:8px;background:#fafaf7;text-align:center;font-size:14px}
@@ -145,13 +155,14 @@ footer{max-width:1320px;margin:0 auto;padding:10px 20px 40px;color:var(--sub);fo
 .cert .sig b{font-size:4.8cqmin;letter-spacing:.2em;margin-left:1.5cqmin}
 .cert .stp{position:absolute;right:-9cqmin;top:50%;width:13cqmin;height:13cqmin;transform:translateY(-50%) rotate(-6deg);mix-blend-mode:multiply;opacity:.92}
 .cert .stp img,.cert .stp svg{width:100%;height:100%;object-fit:contain}
-.cert .meta{align-self:stretch;margin-top:6cqmin;padding-left:3cqmin;display:grid;gap:1.6cqmin;font-size:4.2cqmin;text-align:left;line-height:1.35}
-.cert .meta>div{display:flex;gap:3.5cqmin;align-items:baseline}
-.cert .meta .k{flex:none;width:10cqmin;text-align:justify;text-align-last:justify;color:#333}
-.cert .meta .v{flex:1}
+.cert .meta{align-self:stretch;margin-top:6cqmin;display:flex;flex-direction:column;gap:3cqmin;font-size:4.2cqmin;text-align:left;line-height:1.35}
+.cert .meta>div:first-child{display:flex;gap:3cqmin;align-items:baseline}
+.cert .meta .k{flex:none;color:#333}
 .cert .meta .aw2{font-size:5.4cqmin;font-weight:700;color:var(--acd)}
-.cert .meta b.v{font-size:5.2cqmin;letter-spacing:.12em}
-.cert.land .meta{margin-top:3cqmin;gap:1cqmin}
+.cert .meta .ps{align-self:flex-end;display:flex;flex-direction:column;align-items:flex-end;gap:1.2cqmin;text-align:right}
+.cert .meta .ps .k{margin-right:2.5cqmin}
+.cert .meta .ps b{font-size:5.2cqmin;letter-spacing:.15em}
+.cert.land .meta{margin-top:3cqmin;gap:1.5cqmin}
 .d-pastel .meta .aw2{font-family:"Jua",sans-serif;font-weight:400}
 .d-medal .meta .aw2{font-family:"Do Hyeon",sans-serif;font-weight:400;font-size:6cqmin}
 .d-minimal .meta .aw2{font-weight:900;font-size:6.4cqmin;color:#111}
@@ -248,13 +259,22 @@ footer{max-width:1320px;margin:0 auto;padding:10px 20px 40px;color:var(--sub);fo
  <div>
   <section class="card" id="sec1">
    <h2><span class="step">1</span>명단 넣기</h2>
-   <p class="hint">엑셀이나 나이스에서 <b>번호·이름</b> 두 열을 복사해 그대로 붙여넣으세요. 세 번째 열에 칭찬을 미리 써 두었다면 함께 들어가요.</p>
-   <textarea id="paste" rows="5" placeholder="1	김민준&#10;2	이서연&#10;3	박지호"></textarea>
-   <div class="row mt">
-    <button class="btn pri" id="bImport">명단 넣기</button>
+   <p class="hint">나이스에서 내려받은 <b>담임 명렬표 엑셀</b>을 그대로 올리면 돼요. 파일은 이 컴퓨터 안에서만 읽어요.</p>
+   <div class="row">
+    <label class="btn pri"><input type="file" id="xlsFile" accept=".xlsx,.xls,.csv" class="sr">명렬표 엑셀 올리기</label>
+    <button class="btn" id="bTpl">샘플 엑셀 양식 받기</button>
     <button class="btn" id="bSample">예시 반으로 체험하기</button>
-    <button class="btn ghost" id="bTpl">엑셀 서식 받기</button>
    </div>
+   <div class="cols">
+    <p class="sub" style="margin-top:14px">엑셀 열은 이렇게 읽어요</p>
+    <div class="ctab"><div><b>A열</b>학년</div><div><b>B열</b>반</div><div><b>C열</b>번호</div><div><b>D열</b>성명</div><div class="opt"><b>E열</b>비고 (안 읽어요)</div><div class="opt"><b>F열</b>상 이름 (선택)</div><div class="opt"><b>G열</b>한 줄 칭찬 (선택)</div></div>
+    <p class="note">위쪽 제목 줄은 몇 줄이 있어도 괜찮아요. '성명' 칸이 있는 줄을 찾아 그 아래부터 읽고, 열 순서가 달라도 머리글 이름으로 찾아요. F·G열에 미리 써 두면 상 이름과 칭찬도 함께 들어가요.</p>
+   </div>
+   <details class="mt"><summary>엑셀에서 복사해 붙여넣기</summary>
+    <p class="note">명렬표에서 학년부터 성명까지 칸을 복사해 아래에 붙여넣어도 돼요. 이름만 한 줄에 하나씩 써도 괜찮아요.</p>
+    <textarea id="paste" rows="5" placeholder="2	2	1	김민준&#10;2	2	2	이서연&#10;2	2	3	박지호"></textarea>
+    <div class="row mt"><button class="btn pri" id="bImport">붙여넣은 명단 넣기</button></div>
+   </details>
   </section>
 
   <section class="card" id="sec2">
@@ -343,6 +363,7 @@ footer{max-width:1320px;margin:0 auto;padding:10px 20px 40px;color:var(--sub);fo
 </div></dialog>
 <div id="sheets"></div>
 
+<script src="xlsx.full.min.js" defer></script>
 <script>
 // 칭찬 키워드 → 상 이름과 한 줄 칭찬 추천 문구
 const BANK = [
@@ -479,14 +500,29 @@ function applyFun(s,f,force){s.award=f[1];s.aA=1;if(force||!s.text.trim()||s.aT)
 function fill(s){if(!s.award.trim()&&useFun()){const f=nextFun(s);if(f){applyFun(s,f);return}}if(!s.kw)s.kw=pickKw();if(!s.award.trim()){s.award=nextAward(s);s.aA=1}if(!s.text.trim()){s.text=nextText(s);s.aT=1}}
 
 // ---------- 명단 ----------
-function parse(txt){const out=[];txt.split(/\r?\n/).forEach((ln,i)=>{const raw=ln.trim();if(!raw)return;let no='',name='',award='',text='';
+const num=v=>{const t=String(v??'').trim();return /^\d+(\.0+)?$/.test(t)?String(parseInt(t,10)):t};
+const isNum=v=>/^\d+(\.0+)?$/.test(String(v??'').trim());
+function rowsToStudents(rows){rows=rows.map(r=>(r||[]).map(c=>String(c??'').trim()));
+ let hi=rows.findIndex(r=>r.some(c=>/^(성\s*명|이\s*름)$/.test(c)));const out=[];
+ const mk=(g,b,n,name,award,text)=>{if(!name||/^(성\s*명|이\s*름|번호)$/.test(name)||isNum(name))return;out.push({id:uid++,no:num(n),grp:(g&&b)?`${num(g)}학년 ${num(b)}반`:'',name,award:award||'',text:text||'',kw:'',sel:true,aA:0,aT:0})};
+ if(hi>=0){const H=rows[hi],f=re=>H.findIndex(c=>re.test(c.replace(/\s/g,'')));
+  const ix={g:f(/^학년$/),b:f(/^반$/),n:f(/^번호$/),name:f(/^(성명|이름)$/),a:f(/^(상|상이름.*|상명|부문)$/),t:f(/(칭찬|문구|내용)/)};
+  rows.slice(hi+1).forEach(r=>{const g=k=>ix[k]>=0?(r[ix[k]]||''):'';mk(g('g'),g('b'),g('n'),g('name'),g('a'),g('t'))})}
+ else rows.forEach(r=>{const c=r.filter((x,i)=>x!==''||i<4);
+  if(isNum(c[0])&&isNum(c[1])&&isNum(c[2])&&c[3]&&!isNum(c[3]))mk(c[0],c[1],c[2],c[3],c[5],c[6]);
+  else if(isNum(c[0])&&c[1])mk('','',c[0],c[1],c.length>=4?c[2]:'',c.length>=4?c.slice(3).join(', '):c[2]);
+  else if(c[0])mk('','','',c[0],c.length>=3?c[1]:'',c.length>=3?c.slice(2).join(', '):c[1])});
+ out.forEach((s,i)=>{if(!s.no)s.no=String(i+1)});return out}
+function parse(txt){if(/\t/.test(txt)){const L=txt.split(/\r?\n/).filter(l=>l.trim());const a=rowsToStudents(L.filter(l=>l.includes('\t')).map(l=>l.split('\t')));const b=parseSp(L.filter(l=>!l.includes('\t')).join('\n'));const o=a.concat(b);o.forEach((s,i)=>{if(!s.no)s.no=String(i+1)});return o}return parseSp(txt)}
+function parseSp(txt){
+ const out=[];txt.split(/\r?\n/).forEach((ln,i)=>{const raw=ln.trim();if(!raw)return;let no='',name='',award='',text='';
  if(/\t|,/.test(raw)){const c=raw.split(/\t|,(?=(?:[^"]*"[^"]*")*[^"]*$)/).map(x=>x.trim().replace(/^"|"$/g,''));
   if(/^\d+$/.test(c[0])){no=c[0];name=c[1]||'';if(c.length>=4){award=c[2];text=c.slice(3).join(', ')}else text=c[2]||''}else{name=c[0];if(c.length>=3){award=c[1];text=c.slice(2).join(', ')}else text=c[1]||''}}
  else{const m=raw.match(/^(\d+)[.)]?\s+(\S+)\s*(.*)$/);if(m){no=m[1];name=m[2];text=m[3]}else{const m2=raw.match(/^(\S+)\s*(.*)$/);name=m2[1];text=m2[2]}}
  if(!name||/^(이름|성명|번호)$/.test(name))return;
  out.push({id:uid++,no:no||'',name,award:award||'',text:text||'',kw:'',sel:true,aA:0,aT:0})});
  out.forEach((s,i)=>{if(!s.no)s.no=String(i+1)});return out}
-const SAMPLE=`1\t김민준\n2\t이서연\t\t친구가 모르는 문제를 물어보면 자기 일처럼 끝까지 함께 고민해 주었습니다.\n3\t박지호\n4\t최하윤\n5\t정우진\n6\t강수아\n7\t윤도현\n8\t한예린`;
+const SAMPLE=['김민준','이서연','박지호','최하윤','정우진','강수아','윤도현','한예린'].map((n,i)=>`2\t3\t${i+1}\t${n}\t\t\t${i===1?'친구가 모르는 문제를 물어보면 자기 일처럼 끝까지 함께 고민해 주었습니다.':''}`).join('\n');
 
 // ---------- 상장 그리기 ----------
 function stampSVG(name,c){const n=(name||'').replace(/\s/g,'').slice(0,4);if(!n)return'';let t='';const f=`font-family="Nanum Myeongjo,serif" font-weight="800" fill="${c}" text-anchor="middle" dominant-baseline="central"`;
@@ -494,7 +530,7 @@ function stampSVG(name,c){const n=(name||'').replace(/\s/g,'').slice(0,4);if(!n)
  t=n.split('').map((x,i,a)=>`<text x="50" y="${a.length===1?50:30+i*40}" font-size="${a.length===1?46:34}" ${f}>${esc(x)}</text>`).join('');return `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="${c}" stroke-width="6"/>${t}</svg>`}
 const MEDAL=c=>`<svg class="md" viewBox="0 0 100 100"><path d="M30 2h14l10 40H40z" fill="${c}" opacity=".55"/><path d="M70 2H56L46 42h14z" fill="${c}"/><circle cx="50" cy="62" r="30" fill="${c}"/><circle cx="50" cy="62" r="24" fill="none" stroke="#fff" stroke-width="2" opacity=".8"/><path d="M50 46l4.8 10 11 1.4-8 7.6 2 10.8-9.8-5.3-9.8 5.3 2-10.8-8-7.6 11-1.4z" fill="#fff"/></svg>`;
 function fmtDate(v){if(!v)return'';const [y,m,d]=v.split('-').map(Number);return `${y}년 ${m}월 ${d}일`}
-function certHTML(s,idx,o={}){const st=S.set,d=o.design||st.design;const ed=f=>o.edit?` contenteditable="plaintext-only" spellcheck="false" data-ed="${f}"`:'';const num=st.numfmt.trim()?st.numfmt.replace('{n}',String(idx+1).padStart(2,'0')):'';
+function certHTML(s,idx,o={}){const st=S.set,d=o.design||st.design;const grp=s.grp||st.cls;const ed=f=>o.edit?` contenteditable="plaintext-only" spellcheck="false" data-ed="${f}"`:'';const num=st.numfmt.trim()?st.numfmt.replace('{n}',String(idx+1).padStart(2,'0')):'';
  const stamp=st.stamp==='none'?'':st.stamp==='img'&&st.stampImg?`<span class="stp"><img src="${esc(st.stampImg)}" alt=""></span>`:st.stamp==='auto'&&st.teacher.trim()?`<span class="stp">${stampSVG(st.teacher,'#d0312d')}</span>`:'';
  const body=[st.head.trim(),(s.text||'').trim(),st.tail.trim()].filter(Boolean).join(' ');
  return `<div class="cert d-${d} ${st.orient==='land'?'land':''}" style="--ac:${esc(st.color)}"><div class="pg"></div><div class="fr">
@@ -502,9 +538,8 @@ function certHTML(s,idx,o={}){const st=S.set,d=o.design||st.design;const ed=f=>o
  ${d==='medal'?MEDAL(esc(st.color)):''}
  <div class="ttl">${esc(st.title||'상 장')}</div>
  ${st.layout==='formal'?`<div class="meta"><div><span class="k">부문</span><span class="v aw2"${ed('award')}>${esc(s.award||(o.edit?'':'상 이름'))}</span></div>
- ${(st.cls||s.no)?`<div><span class="k">소속</span><span class="v">${esc([st.cls,s.no?s.no+'번':''].filter(Boolean).join(' '))}</span></div>`:''}
- <div><span class="k">성명</span><b class="v"${ed('name')}>${esc(s.name)}</b></div></div>`:`<div class="aw"${ed('award')}>${esc(s.award||(o.edit?'':'상 이름'))}</div>
- <div class="who"><span>${esc([st.cls,s.no?s.no+'번':''].filter(Boolean).join(' '))}</span><b${ed('name')}>${esc(s.name)}</b></div>`}
+ <div class="ps">${(grp||s.no)?`<span>${esc([grp,s.no?s.no+'번':''].filter(Boolean).join(' '))}</span>`:''}<span><span class="k">성명</span><b${ed('name')}>${esc(s.name)}</b></span></div></div>`:`<div class="aw"${ed('award')}>${esc(s.award||(o.edit?'':'상 이름'))}</div>
+ <div class="who"><span>${esc([grp,s.no?s.no+'번':''].filter(Boolean).join(' '))}</span><b${ed('name')}>${esc(s.name)}</b></div>`}
  <p class="bd">${o.edit?[st.head.trim()&&esc(st.head.trim()),`<span${ed('text')}>${esc((s.text||'').trim())}</span>`,st.tail.trim()&&esc(st.tail.trim())].filter(Boolean).join(' '):esc(body)}</p>
  <div class="dt">${esc(fmtDate(st.date))}</div>
  <div class="frm">${st.school?`<div class="sch">${esc(st.school)}</div>`:''}<div class="sig">${esc([st.cls,st.role].filter(Boolean).join(' '))}<b>${esc(st.teacher)}</b>${stamp}</div></div>
@@ -542,11 +577,23 @@ function all(){renderSet();renderList();preview();save()}
 function select(i){cur=i;document.querySelectorAll('.st').forEach(e=>e.classList.toggle('on',+e.dataset.i===i));preview()}
 
 // ---------- 이벤트 ----------
-$('bImport').onclick=()=>{const add=parse($('paste').value);if(!add.length){toast('붙여넣은 명단이 없어요');return}
+function importList(add){
  if(S.list.length&&!confirm(`지금 명단(${S.list.length}명)을 새 명단(${add.length}명)으로 바꿀까요?\n\n취소를 누르면 지금 명단 뒤에 이어 붙여요.`))S.list=S.list.concat(add);else S.list=add;
- $('paste').value='';cur=0;all();toast(`${add.length}명을 넣었어요`);$('sec2').scrollIntoView({behavior:'smooth'})};
+ const gs=[...new Set(add.map(s=>s.grp).filter(Boolean))];if(gs.length===1)S.set.cls=gs[0];
+ cur=0;all();toast(`${add.length}명을 넣었어요${gs.length===1?` (${gs[0]})`:''}`);$('sec2').scrollIntoView({behavior:'smooth'})}
+$('xlsFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+ try{let rows;if(/\.csv$/i.test(f.name)){rows=(await f.text()).replace(/^\ufeff/,'').split(/\r?\n/).map(l=>l.split(','))}
+  else{if(!window.XLSX){toast('엑셀 읽기 도구를 불러오지 못했어요. 표를 복사해 붙여넣어 주세요');return}
+   const wb=XLSX.read(await f.arrayBuffer(),{type:'array'});const ws=wb.Sheets[wb.SheetNames[0]];rows=XLSX.utils.sheet_to_json(ws,{header:1,raw:false,defval:''})}
+  const add=rowsToStudents(rows);if(!add.length){toast('이 파일에서 학생 이름을 찾지 못했어요. 성명 열이 있는지 봐 주세요');return}importList(add)}
+ catch(err){toast('이 파일은 열 수 없어요. 엑셀(xlsx, xls)이나 CSV로 저장해 주세요')}};
+$('bImport').onclick=()=>{const add=parse($('paste').value);if(!add.length){toast('붙여넣은 명단이 없어요');return}
+ $('paste').value='';importList(add)};
 $('bSample').onclick=()=>{if(S.list.length&&!confirm('지금 명단을 예시 반으로 바꿀까요?'))return;S.list=parse(SAMPLE);S.list.forEach(fill);if(!S.set.school)S.set.school='행복고등학교';if(!S.set.cls)S.set.cls='2학년 3반';if(!S.set.teacher)S.set.teacher='김다정';cur=0;all();toast('예시 반 8명을 만들었어요. 바로 고쳐 보세요')};
-$('bTpl').onclick=()=>{const csv='\ufeff번호,이름,상 이름(비워도 돼요),한 줄 칭찬(비워도 돼요)\n1,김민준,,\n2,이서연,,\n';dl(new Blob([csv],{type:'text/csv'}),'칭찬상장_명단서식.csv');toast('서식을 받았어요. 채운 뒤 표 전체를 복사해 붙여넣으세요')};
+$('bTpl').onclick=()=>{if(window.XLSX){const aoa=[['담임 명렬표 (나이스에서 내려받은 파일을 그대로 올려도 돼요)'],[],['학년','반','번호','성명','비고','상 이름(선택)','한 줄 칭찬(선택)'],
+ ...['김민준','이서연','박지호','최하윤','정우진'].map((n,i)=>[2,3,i+1,n,'',i===0?'꾸준함상':'',i===0?'하루도 빠짐없이 맡은 일을 묵묵히 해냈습니다.':''])];
+ const ws=XLSX.utils.aoa_to_sheet(aoa);ws['!cols']=[{wch:6},{wch:6},{wch:6},{wch:10},{wch:10},{wch:18},{wch:50}];const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'명렬표');dl(new Blob([XLSX.write(wb,{bookType:'xlsx',type:'array'})],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),'칭찬상장_명렬표_양식.xlsx');toast('양식을 받았어요. 학생을 채운 뒤 그대로 올리세요');return}
+ const csv='\ufeff학년,반,번호,성명,비고,상 이름(선택),한 줄 칭찬(선택)\n2,3,1,김민준,,,\n2,3,2,이서연,,,\n';dl(new Blob([csv],{type:'text/csv'}),'칭찬상장_명렬표_양식.csv');toast('양식을 받았어요. 학생을 채운 뒤 그대로 올리세요')};
 $('bAuto').onclick=()=>{if(!S.list.length){toast('먼저 명단을 넣어 주세요');return}let n=0;S.list.forEach(s=>{if(!s.award.trim()||!s.text.trim())n++;fill(s)});renderList();preview();save();toast(n?`${n}명에게 서로 다른 상을 추천했어요`:'이미 모두 채워져 있어요')};
 $('bAdd').onclick=()=>{const last=S.list[S.list.length-1];S.list.push({id:uid++,no:String((+(last?.no)||S.list.length)+1),name:'새 학생',award:'',text:'',kw:'',sel:true,aA:0,aT:0});cur=S.list.length-1;renderList();preview();save();const r=document.querySelector(`.st[data-i="${cur}"] .nm`);r?.focus();r?.select()};
 $('ckAll').onchange=e=>{S.list.forEach(s=>s.sel=e.target.checked);renderList();save()};
