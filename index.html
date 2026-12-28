@@ -54,7 +54,8 @@ textarea{resize:vertical}
 .st .no{text-align:center}
 .st .nm{font-weight:700}
 .st .full{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,110px) minmax(0,1fr) auto auto;gap:8px;align-items:center}
-@media(max-width:600px){.st .full{grid-template-columns:minmax(0,1fr) auto auto}.st .full select{grid-column:1/-1}}
+@media(max-width:600px){.st .full{grid-template-columns:minmax(0,1fr) auto}.st .full select{grid-column:1/-1}.st .full [data-f=award]{grid-column:1/-1}.st .rnd{justify-content:center}}
+.st .rnd{min-height:44px;padding:8px 12px;white-space:nowrap}
 .st .full2{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:start}
 .st input,.st select,.st textarea{padding:8px 10px}
 .st textarea{min-height:64px}
@@ -279,7 +280,7 @@ footer{max-width:1320px;margin:0 auto;padding:10px 20px 40px;color:var(--sub);fo
 
   <section class="card" id="sec2">
    <h2><span class="step">2</span>칭찬 쓰기</h2>
-   <p class="hint">키워드를 고르면 상 이름과 문구가 바로 채워져요. 주사위는 다른 표현, 네모 버튼은 재미있는 상 모음이에요. 칸에 직접 쓰거나 미리보기 상장 위를 눌러 바로 고쳐도 돼요.</p>
+   <p class="hint">키워드를 고르면 상 이름과 문구가 바로 채워져요. '랜덤 상장'은 상 이름과 그 상에 맞는 문구를 함께 바꾸고, 네모 버튼은 재미있는 상 모음이에요. 칸에 직접 쓰거나 미리보기 상장 위를 눌러 바로 고쳐도 돼요.</p>
    <div class="toolbar">
     <div class="row">
      <button class="btn pri" id="bAuto"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.4 5 5.6.8-4 3.9.9 5.5L12 15.6 7.1 18.2 8 12.7 4 8.8 9.6 8z"/></svg>빈칸 모두 추천받기</button>
@@ -492,12 +493,15 @@ function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');cle
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const usedAwards=(ex)=>new Set(S.list.filter(s=>s!==ex).map(s=>s.award));
 function pickKw(){const c={};KW.forEach(k=>c[k]=0);S.list.forEach(s=>{if(c[s.kw]!=null)c[s.kw]++});const m=Math.min(...Object.values(c));return rnd(KW.filter(k=>c[k]===m))}
-function nextAward(s){const used=usedAwards(s);const b=bank(s.kw)||bank(pickKw());let opts=b[1].filter(a=>!used.has(a)&&a!==s.award);if(!opts.length){for(const k of KW){const o=bank(k)[1].filter(a=>!used.has(a));if(o.length){opts=o;break}}}return opts.length?rnd(opts):rnd(b[1])}
-function nextText(s){const b=bank(s.kw)||bank(pickKw());const usedT=new Set(S.list.filter(x=>x!==s).map(x=>x.text));let o=b[2].filter(t=>t!==s.text&&!usedT.has(t));if(!o.length)o=b[2].filter(t=>t!==s.text);return rnd(o.length?o:b[2])}
-const useFun=()=>S.set.tone==='fun'||(S.set.tone==='mix'&&Math.random()<.5);
-function nextFun(s){const used=usedAwards(s);const o=FUN.filter(f=>!used.has(f[1])&&f[1]!==s.award);return o.length?rnd(o):null}
-function applyFun(s,f,force){s.award=f[1];s.aA=1;if(force||!s.text.trim()||s.aT){s.text=f[2];s.aT=1}s.kw=''}
-function fill(s){if(!s.award.trim()&&useFun()){const f=nextFun(s);if(f){applyFun(s,f);return}}if(!s.kw)s.kw=pickKw();if(!s.award.trim()){s.award=nextAward(s);s.aA=1}if(!s.text.trim()){s.text=nextText(s);s.aT=1}}
+// 상 이름과 그 상에 맞는 문구를 한 쌍으로 뽑아요
+function pairs(kw){const warm=k=>bank(k)[1].map((a,j)=>({a,t:bank(k)[2][j%bank(k)[2].length],k}));
+ if(kw)return warm(kw);const fun=FUN.map(f=>({a:f[1],t:f[2],k:''}));const all=KW.flatMap(warm);
+ return S.set.tone==='fun'?fun:S.set.tone==='warm'?all:(Math.random()<.5?fun:all)}
+function nextPair(s,kw){const used=usedAwards(s);const ok=p=>!used.has(p.a)&&p.a!==s.award;let o=pairs(kw).filter(ok);
+ if(!o.length&&kw)o=pairs('').filter(ok);if(!o.length)o=[...FUN.map(f=>({a:f[1],t:f[2],k:''})),...KW.flatMap(k=>bank(k)[1].map((a,j)=>({a,t:bank(k)[2][j%3],k})))].filter(ok);return o.length?rnd(o):null}
+function applyPair(s,p,keepText){if(!p)return;s.award=p.a;s.aA=1;if(!keepText){s.text=p.t;s.aT=1}if(!s.kwU)s.kw=p.k}
+function fill(s){if(s.award.trim()&&s.text.trim())return;const p=nextPair(s,s.kwU?s.kw:'');if(!p)return;
+ if(!s.award.trim()){applyPair(s,p,!!s.text.trim()&&!s.aT)}else if(!s.text.trim()){s.text=p.t;s.aT=1}}
 
 // ---------- 명단 ----------
 const num=v=>{const t=String(v??'').trim();return /^\d+(\.0+)?$/.test(t)?String(parseInt(t,10)):t};
@@ -557,9 +561,8 @@ function rowHTML(s,i){const len=(s.text||'').length;return `<div class="st ${i==
  <button class="ic" data-a="del" aria-label="${esc(s.name)} 삭제" title="삭제"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button>
  <div class="full"><select data-f="kw" aria-label="칭찬 키워드"><option value="">키워드</option>${KW.map(k=>`<option ${s.kw===k?'selected':''}>${k}</option>`).join('')}</select>
  <input type="text" data-f="award" value="${esc(s.award)}" placeholder="상 이름" aria-label="상 이름">
- <button class="ic" data-a="ra" aria-label="다른 상 이름" title="다른 상 이름">${DICE}</button><button class="ic" data-a="gal" aria-label="재미있는 상 모음에서 고르기" title="상 모음에서 고르기">${GRID}</button></div>
- <div class="full2"><div><textarea data-f="text" rows="2" placeholder="한 줄 칭찬을 쓰거나 키워드를 골라 추천받으세요" aria-label="한 줄 칭찬">${esc(s.text)}</textarea><div class="len ${len>90?'warn':''}">${len}자</div></div>
- <button class="ic" data-a="rt" aria-label="다른 칭찬 문구" title="다른 칭찬 문구">${DICE}</button></div></div>`}
+ <button class="btn rnd" data-a="rp" title="상 이름과 칭찬 문구를 함께 바꿔요">${DICE}랜덤 상장</button><button class="ic" data-a="gal" aria-label="재미있는 상 모음에서 고르기" title="상 모음에서 고르기">${GRID}</button></div>
+ <div class="full2"><div style="grid-column:1/-1"><textarea data-f="text" rows="2" placeholder="한 줄 칭찬을 쓰거나 키워드를 골라 추천받으세요" aria-label="한 줄 칭찬">${esc(s.text)}</textarea><div class="len ${len>90?'warn':''}">${len}자</div></div></div></div>`}
 const GRID='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>';
 const DICE='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></svg>';
 function renderList(){const L=$('list');L.innerHTML=S.list.length?S.list.map(rowHTML).join(''):`<div class="empty">아직 학생이 없어요. 위에 명단을 붙여넣거나 <b>예시 반으로 체험하기</b>를 눌러 보세요.</div>`;counts()}
@@ -602,13 +605,12 @@ L.addEventListener('focusin',e=>{const r=e.target.closest('.st');if(r&&+r.datase
 L.addEventListener('click',e=>{const r=e.target.closest('.st');if(!r)return;const i=+r.dataset.i,s=S.list[i];if(i!==cur)select(i);const a=e.target.closest('[data-a]')?.dataset.a;if(!a)return;
  if(a==='del'){if(!confirm(`${s.name} 학생을 지울까요?`))return;S.list.splice(i,1);cur=Math.min(cur,S.list.length-1);if(cur<0)cur=0;renderList();preview();save();return}
  if(a==='gal'){openGal(i);return}
- if(a==='ra'&&(!s.kw||S.set.tone==='fun')&&useFun()){const f=nextFun(s);if(f){applyFun(s,f);r.querySelector('[data-f=award]').value=s.award;r.querySelector('[data-f=text]').value=s.text;r.querySelector('[data-f=kw]').value='';upLen(r,s);preview();save();return}}
- if(!s.kw)s.kw=pickKw();if(a==='ra'){s.award=nextAward(s);s.aA=1;r.querySelector('[data-f=award]').value=s.award}else{s.text=nextText(s);s.aT=1;r.querySelector('[data-f=text]').value=s.text;upLen(r,s)}r.querySelector('[data-f=kw]').value=s.kw;preview();save()});
+ if(a==='rp'){const p=nextPair(s,s.kwU?s.kw:'');if(!p){toast('더 고를 상이 없어요');return}applyPair(s,p);r.querySelector('[data-f=award]').value=s.award;r.querySelector('[data-f=text]').value=s.text;r.querySelector('[data-f=kw]').value=s.kw;upLen(r,s);preview();save()}});
 function upLen(r,s){const l=r.querySelector('.len');l.textContent=s.text.length+'자';l.classList.toggle('warn',s.text.length>90)}
 L.addEventListener('input',e=>{const r=e.target.closest('.st'),f=e.target.dataset.f;if(!r||!f||f==='kw'||f==='sel')return;const s=S.list[+r.dataset.i];s[f]=e.target.value;if(f==='name'){const w=$('pvWho');w.textContent=`${cur+1} / ${S.list.length} · ${s.name}`}if(f==='award')s.aA=0;if(f==='text'){s.aT=0;upLen(r,s)}preview();save()});
 L.addEventListener('change',e=>{const r=e.target.closest('.st'),f=e.target.dataset.f;if(!r)return;const s=S.list[+r.dataset.i];
  if(f==='sel'){s.sel=e.target.checked;counts();save();return}
- if(f==='kw'){s.kw=e.target.value;if(s.kw){if(!s.award.trim()||s.aA){s.award=nextAward(s);s.aA=1;r.querySelector('[data-f=award]').value=s.award}if(!s.text.trim()||s.aT){s.text=nextText(s);s.aT=1;r.querySelector('[data-f=text]').value=s.text;upLen(r,s)}}preview();save()}});
+ if(f==='kw'){s.kw=e.target.value;s.kwU=s.kw?1:0;if(s.kw){const p=nextPair(s,s.kw);if(p){const canA=!s.award.trim()||s.aA,canT=!s.text.trim()||s.aT;if(canA){s.award=p.a;s.aA=1}if(canT&&(canA||!s.text.trim())){s.text=p.t;s.aT=1}r.querySelector('[data-f=award]').value=s.award;r.querySelector('[data-f=text]').value=s.text;upLen(r,s)}}preview();save()}});
 ['school','cls','role','teacher','date','title','head','tail','numfmt'].forEach(k=>$(k).addEventListener('input',e=>{S.set[k]=e.target.value;preview();save()}));
 $('stamp').onchange=e=>{S.set.stamp=e.target.value;$('stampUp').hidden=S.set.stamp!=='img';preview();save()};
 $('stampFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image(),rd=new FileReader();rd.onload=()=>{im.onload=()=>{const c=document.createElement('canvas'),m=Math.min(1,400/Math.max(im.width,im.height));c.width=im.width*m;c.height=im.height*m;c.getContext('2d').drawImage(im,0,0,c.width,c.height);S.set.stampImg=c.toDataURL('image/png');preview();save();toast('도장을 넣었어요')};im.src=rd.result};rd.readAsDataURL(f)};
