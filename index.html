@@ -108,7 +108,7 @@ aside{position:sticky;top:16px}
 .lay[aria-pressed=true]{border-color:#fff;background:#fff;color:var(--ink)}
 .lay i{display:grid;width:30px;height:40px;border:1.5px solid currentColor;border-radius:3px;gap:2px;padding:2px}
 .lay i b{background:currentColor;opacity:.35;border-radius:1px}
-footer{max-width:1320px;margin:0 auto;padding:10px 20px 40px;color:var(--sub);font-size:13.5px}
+footer{max-width:1320px;margin:8px auto 0;padding:18px 20px 40px;border-top:1px solid var(--line);font-size:15px;color:var(--ink)}footer p{margin:0 0 10px}footer nav{display:flex;flex-wrap:wrap;gap:8px}footer a{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:6px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);text-decoration:none}footer a:hover{border-color:var(--ink)}footer svg{width:20px;height:20px;flex:none}footer em{font-style:normal;font-size:13px;font-weight:600;color:#fff;border-radius:4px;padding:0 6px}footer .yt{background:#d90000}footer .ig{background:#c2185b}
 .fab{display:none}
 @media(max-width:960px){.fab{display:flex;position:fixed;right:14px;bottom:14px;z-index:5;box-shadow:0 6px 20px rgba(0,0,0,.25)}}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
@@ -148,7 +148,7 @@ footer{max-width:1320px;margin:0 auto;padding:10px 20px 40px;color:var(--sub);fo
 .cert .aw{font-size:6.4cqmin;font-weight:700;line-height:1.25;margin-top:2.2cqmin;color:var(--acd)}
 .cert .who{margin-top:5cqmin;font-size:3.7cqmin;align-self:stretch;display:flex;justify-content:flex-end;gap:2cqmin;align-items:baseline}
 .cert .who b{font-size:5.2cqmin;letter-spacing:.12em}
-.cert .bd{flex:1 1 auto;align-self:stretch;margin:5cqmin 0 0;font-size:4.4cqmin;line-height:1.9;text-align:left;text-indent:1em;min-height:0}
+.cert .bd{flex:1 1 auto;align-self:stretch;margin:5cqmin 0 0;font-size:4.4cqmin;line-height:1.9;text-align:justify;text-align-last:left;text-indent:1em;word-break:normal;overflow-wrap:break-word;line-break:strict;min-height:0}
 .cert .dt{font-size:3.8cqmin;margin-top:2cqmin;letter-spacing:.05em}
 .cert .frm{margin-top:4.5cqmin;display:flex;flex-direction:column;align-items:center;gap:1.6cqmin}
 .cert .sch{font-size:5cqmin;font-weight:700;letter-spacing:.15em}
@@ -198,7 +198,7 @@ footer{max-width:1320px;margin:0 auto;padding:10px 20px 40px;color:var(--sub);fo
 .d-pastel .fr{z-index:1}
 .d-pastel .ttl{font-family:"Jua",sans-serif;color:var(--acd);letter-spacing:.3em;padding-left:.3em}
 .d-pastel .aw{font-family:"Jua",sans-serif;font-weight:400;background:var(--act);border-radius:99em;padding:.3em 1.1em;font-size:6cqmin}
-.d-pastel .bd{text-align:center;text-indent:0}
+.d-pastel .bd{text-align:center;text-align-last:center;text-indent:0;word-break:keep-all;text-wrap:balance}
 .d-pastel .who{justify-content:center}
 .d-pastel .sch{font-family:"Jua",sans-serif;font-weight:400}
 
@@ -209,7 +209,7 @@ footer{max-width:1320px;margin:0 auto;padding:10px 20px 40px;color:var(--sub);fo
 .d-medal .ttl{font-size:5cqmin;letter-spacing:.6em;padding-left:.6em;margin-top:1.5cqmin;color:#555;font-weight:700}
 .d-medal .aw{font-family:"Do Hyeon",sans-serif;font-weight:400;font-size:8.5cqmin;margin-top:1cqmin;color:var(--acd)}
 .d-medal .who{justify-content:center;margin-top:3cqmin}
-.d-medal .bd{text-align:center;text-indent:0}
+.d-medal .bd{text-align:center;text-align-last:center;text-indent:0;word-break:keep-all;text-wrap:balance}
 .cert.land.d-medal .fr{inset:7cqmin 16cqmin}
 .cert.land.d-medal .md{width:18cqmin;height:18cqmin;margin-top:-1cqmin}
 .cert.land.d-medal .ttl{font-size:4.6cqmin;margin-top:1cqmin}
@@ -350,10 +350,14 @@ footer{max-width:1320px;margin:0 auto;padding:10px 20px 40px;color:var(--sub);fo
     <button class="btn" id="pvNext" aria-label="다음 학생">다음</button>
    </div>
   </div>
-  <p class="note">상장 위의 상 이름, 이름, 칭찬 문구를 눌러 바로 고칠 수 있어요. 줄이 길어지면 글자가 알아서 작아지고, 80자 안쪽이 가장 보기 좋아요.</p>
  </aside>
 </main>
-<footer>칭찬상장 메이커 · 입력한 내용은 서버로 보내지 않고 이 브라우저에서만 처리해요. 글꼴은 Google Fonts를 써요.</footer>
+<footer><p>경기도 지구과학 교사 <b>뀨짱</b>이 만들었어요</p><nav aria-label="만든 사람 링크">
+  <a href="https://open.kakao.com/o/s7hVU65h" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.8 5.3 4.6 6.7L5.6 21.5l4.2-2.7c.7.1 1.5.2 2.2.2 5.5 0 10-3.6 10-8s-4.5-8-10-8z" fill="#fae100" stroke="#3b1e1e" stroke-width="1"/></svg>문의하기</a>
+  <a href="https://eduarchive.tistory.com/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5c3-1 6-1 9 1 3-2 6-2 9-1v14c-3-1-6-1-9 1-3-2-6-2-9-1zM12 6v14" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>교육자료 아카이브</a>
+  <a href="https://www.youtube.com/@edubeat?sub_confirmation=1" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="4.5" width="21" height="15" rx="4.5" fill="#f00"/><path d="M10 8.8v6.4l5.6-3.2z" fill="#fff"/></svg>에듀비트<em class="yt">구독</em></a>
+  <a href="https://www.instagram.com/kkyuzzangs/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6" fill="#d62976"/><circle cx="12" cy="12" r="4.5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.4" fill="#fff"/></svg>kkyuzzangs<em class="ig">팔로우</em></a>
+</nav></footer>
 <button class="btn pri fab" id="fab">미리보기</button>
 <div class="toast" id="toast" role="status"></div>
 <dialog class="gal" id="gal"><div class="galin">
